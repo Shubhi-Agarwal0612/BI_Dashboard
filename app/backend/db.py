@@ -49,5 +49,5 @@ def get_app_db():
         dbname="bi_app",
         user="postgres",
         password="postgres",
-        host="localhost",
+        host="db",
     )

@@ -1,0 +1,2 @@
+CREATE DATABASE pagila;
+CREATE DATABASE bi_app;

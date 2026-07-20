@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./db-init/00-create-databases.sql:/docker-entrypoint-initdb.d/00-create-databases.sql
+      - ./db-init/01-pagila-schema.sql:/docker-entrypoint-initdb.d/01-pagila-schema.sql
+      - ./db-init/02-pagila-data.sql:/docker-entrypoint-initdb.d/02-pagila-data.sql
+      - ./db-init/03-bi-app.sql:/docker-entrypoint-initdb.d/03-bi-app.sql
+  
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - db
+
+  frontend:
+    build: ./app/frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
